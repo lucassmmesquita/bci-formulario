@@ -123,7 +123,7 @@ try {
     $requiredFields = [
         'nome', 'cpf', 'nascimento', 'telefone', 'email', 'cidade',
         'nomeStartup', 'descricao', 'problema', 'tecnologia', 'estagio',
-        'publico', 'tam', 'sam', 'som', 'concorrentes', 'diferencial',
+        'tam', 'sam', 'som', 'concorrentes', 'diferencial',
         'faturamento_atual', 'previsao_faturamento', 'valuation', 
         'investimento_desejado', 'recursos_disponiveis', 'captacao_anterior',
         'estrutura_juridica', 'numero_integrantes', 'linkedin_equipe',
@@ -146,14 +146,19 @@ try {
     }
     
     // Processar arrays (checkboxes múltiplos)
+    // Sempre transforme em array e então em JSON
     $arrayFields = ['canais', 'riscos', 'tipo_apoio', 'termos'];
     foreach ($arrayFields as $field) {
         if (isset($data[$field])) {
-            if (is_array($data[$field])) {
-                $data[$field] = json_encode($data[$field]);
+            // Se veio único valor, torne-o array de um elemento
+            if (!is_array($data[$field])) {
+                $data[$field] = [ $data[$field] ];
             }
+            // Agora codifique em JSON
+            $data[$field] = json_encode($data[$field], JSON_UNESCAPED_UNICODE);
         } else {
-            $data[$field] = json_encode([]);
+            // Nenhum checkbox marcado → array vazio
+            $data[$field] = json_encode([], JSON_UNESCAPED_UNICODE);
         }
     }
     

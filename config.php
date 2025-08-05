@@ -7,8 +7,8 @@ return [
     'database' => [
         'host' => 'srv36.prodns.com.br', // Substitua pelo host real fornecido
         'database' => 'bci_formulario',
-        'username' => 'bci_formulario',
-        'password' => 'mSsMzt]x03PX',
+        'username' => 'bci',
+        'password' => '85s5|#CRA)eb',
         'charset' => 'utf8mb4',
         'collation' => 'utf8mb4_unicode_ci',
         'engine' => 'InnoDB'

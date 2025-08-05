@@ -2,7 +2,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BCI & iRede - Formulário de Seleção de Startups</title>
+    <title>BCI - Formulário de Inscrição de Startups</title>
     <style>
         * {
             margin: 0;
@@ -50,7 +50,7 @@
             margin: 0 auto;
             padding: 0 24px;
         }
-
+        
         /* Header */
         header {
             position: fixed;
@@ -70,13 +70,67 @@
             padding: 20px 24px;
         }
 
+        
         .logo {
-            font-size: 28px;
-            font-weight: 800;
+            display: block;               /* para controlar largura/altura */
+            width: 180px;                 /* ajuste conforme o tamanho real da sua logo */
+            height: 50px;                 /* idem acima */
+            background: url('BCI_Logo_C.svg') no-repeat center;
+            background-size: contain;     /* mantém a proporção, ajustando dentro da área */
+            text-indent: -9999px;         /* esconde o texto “BCI & iRede” */
+            overflow: hidden;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -8px;
+            left: 50%;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .cta-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
         }
 
         /* Hero Section */
@@ -125,6 +179,46 @@
             line-height: 1.4;
         }
 
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-top: 80px;
+            padding: 40px 0;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
         .cta-button {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
@@ -143,6 +237,222 @@
         .cta-button:hover {
             transform: translateY(-3px);
             box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Section Styles */
+        .section {
+        padding: 120px 0;
+        position: relative;
+        }
+
+        .section-title {
+        font-size: clamp(2.5rem, 5vw, 3.5rem);
+        font-weight: 800;
+        text-align: center;
+        margin-bottom: 24px;
+        background: linear-gradient(135deg, #ffffff 0%, #a0a0a0 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        }
+
+        .section-subtitle {
+        font-size: 1.25rem;
+        color: rgba(255, 255, 255, 0.7);
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 80px;
+        line-height: 1.6;
+        }
+
+        /* Services Grid */
+        .services-grid {
+        display: grid;
+        /* Exatamente 2 colunas, cada uma com pelo menos 450px */
+        grid-template-columns: repeat(2, minmax(450px, 1fr));
+        gap: 40px;
+        /* Centraliza o grid e controla a largura máxima */
+        margin: 80px auto 0;
+        max-width: calc(2 * 450px + 1 * 40px);
+        padding: 0 20px;
+        }
+
+        @media (max-width: 1024px) {
+        .services-grid {
+            /* Em tablets, cabe quantos cards de 350px couberem */
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            max-width: 100%;
+        }
+        }
+
+        @media (max-width: 768px) {
+        .services-grid {
+            /* Em smartphones, 1 coluna só */
+            grid-template-columns: 1fr;
+        }
+        }
+
+        /* Service Card */
+        .service-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 40px;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(20px);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        }
+
+        .service-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transform: translateX(-100%);
+        transition: transform 0.6s ease;
+        }
+
+        .service-card:hover::before {
+        transform: translateX(100%);
+        }
+
+        .service-card:hover {
+        transform: translateY(-10px);
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 24px;
+        font-size: 32px;
+        color: white;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .service-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 16px;
+        color: #ffffff;
+        font-weight: 700;
+        }
+
+        .service-card p {
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.6;
+        font-size: 1rem;
+        }
+
+       
+
+        /* Framework Section */
+        .framework-section {
+        padding: 120px 0;
+        background: #f9f9f9;
+        }
+
+        .framework-title {
+        font-size: clamp(3.5rem, 5vw, 2.5rem);
+        font-weight: 800;
+        text-align: center;
+        margin-bottom: 12px;
+        color: #111;
+        }
+
+        .framework-subtitle {
+        font-size: 1.2rem;
+        color: #666;
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto 60px;
+        line-height: 1.6;
+        }
+
+        /* Grid 3 colunas, cai para 1 coluna em mobile */
+        .framework-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+        margin-top: 40px;
+        }
+
+        /* Card */
+        .framework-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 40px 24px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        text-align: center;
+        transition: transform .3s, box-shadow .3s;
+        }
+        .framework-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        /* Círculo com número */
+        .framework-step-icon {
+        width: 56px;
+        height: 56px;
+        background: #007bff;
+        color: #fff;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.125rem;
+        font-weight: 700;
+        margin-bottom: 16px;
+        }
+
+        /* Título pequeno azul */
+        .framework-card-heading {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #007bff;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        }
+
+        /* Título grande */
+        .framework-card-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #111;
+        margin-bottom: 16px;
+        line-height: 1.3;
+        }
+
+        /* Texto descritivo */
+        .framework-card-text {
+        font-size: 1rem;
+        color: #555;
+        line-height: 1.6;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+        .framework-grid {
+            grid-template-columns: 1fr;
+        }
+        }
+
+        .framework-image {
+            display: block;
+            margin: 50px auto 40px;
+            max-width: 1280px;    /* ajuste conforme a largura desejada */
+            width: 100%;
+            height: auto;
         }
 
         /* Form Section */
@@ -531,6 +841,173 @@
         .message-btn:hover {
             background: rgba(255,255,255,0.3);
         }
+
+        /* ---------------------------------------------------
+        Sobre Section (About)
+        --------------------------------------------------- */
+        .sobre-content .section-title.text-center {
+        text-align: center;
+        margin-bottom: 40px;
+        }
+
+        /* Cria duas colunas alinhadas */
+        .sobre-inner {
+        display: flex;
+        align-items: center;
+        gap: 60px;
+        }
+
+        /* Texto fica em 50% do container */
+        .sobre-text {
+        flex: 1 1 50%;
+        }
+
+        /* A subtitle mantém o estilo já usado */
+        .sobre-text .section-subtitle {
+        text-align: left;
+        margin: 0;
+        }
+
+        /* Imagem fica em 50% do container */
+        .sobre-image {
+        flex: 1 1 50%;
+        }
+
+        /* Responsividade */
+        .sobre-image img {
+        display: block;
+        width: 500px;
+        height: auto;
+        border-radius: 8px;
+        }
+
+        /* Em telas estreitas, empilha em coluna única */
+        @media (max-width: 900px) {
+        .sobre-inner {
+            flex-direction: column;
+        }
+        .sobre-content .section-title {
+            margin-bottom: 24px;
+        }
+        }
+
+        /* Wrapper para centralizar ou posicionar a logo */
+        .bci-logo-wrapper {
+        margin-top: 82px;    /* espaço acima da logo */
+        text-align: center;
+        }
+
+        /* Logo do BCI */
+        .bci-logo {
+        display: block;
+        max-width: 380px;    /* ajuste ao tamanho desejado */
+        width: 100%;
+        height: auto;
+        }
+
+    /* Footer Styles */
+    .site-footer {
+    background: #0a0a0a;
+    color: #ccc;
+    padding: 60px 24px 20px;
+    font-size: 0.95rem;
+    }
+
+    .footer-container {
+    max-width: 1200px;
+    margin: 0 auto 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 40px;
+    }
+
+    /* Logo */
+    .footer-logo-image {
+    display: block;
+    max-width: 260px;
+    width: 100%;
+    height: auto;
+    margin-bottom: 16px;
+    }
+
+    /* Section Titles */
+    .footer-section .footer-title {
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    font-weight: 600;
+    }
+
+    /* Lists */
+    .footer-list,
+    .social-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    }
+
+    /* Sitemap & Contact Links */
+    .footer-list li + li {
+    margin-top: 8px;
+    }
+
+    .footer-list a,
+    .footer-text a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s;
+    }
+
+    .footer-list a:hover,
+    .footer-text a:hover {
+    color: #fff;
+    }
+
+    /* Contact Text */
+    .footer-text {
+    line-height: 1.6;
+    margin-bottom: 8px;
+    }
+
+    /* Social Icons */
+    .social-list {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+    }
+
+    .social-icon {
+    width: 24px;
+    height: 24px;
+    display: block;
+    
+    }
+
+
+    /* Bottom Bar */
+    .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 16px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #777;
+    }
+
+    .footer-bottom p {
+    margin: 4px 0;
+    }
+
+    .footer-bottom a {
+    color: #777;
+    text-decoration: none;
+    transition: color 0.3s;
+    }
+
+    .footer-bottom a:hover {
+    color: #ccc;
+    }
+
+
     </style>
 </head>
 <body>
@@ -538,26 +1015,180 @@
     <div class="progress-bar" id="progressBar"></div>
     <div class="progress-bar" id="progressBar"></div>
     
-    <!-- Header -->
+   <!-- Header -->
     <header>
         <nav>
-            <div class="logo">BCI & iRede</div>
+            <a href="#" class="logo">BCI & iRede</a>
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#framework">Framework</a></li>
+                <li><a href="#formulario">Candidatar-se</a></li>
+            </ul>
+            <a href="#formulario" class="cta-nav">Enviar Proposta</a>
         </nav>
     </header>
 
     <!-- Hero Section -->
-    <section class="hero">
+    <section id="home" class="hero">
         <div class="container">
             <div class="hero-content">
-                <h1>Transforme sua startup em uma história de sucesso</h1>
-                <p class="hero-subtitle">
-                    Junte-se ao programa BCI & iRede e acelere o crescimento da sua startup com apoio especializado, 
-                    captação de recursos e acesso a uma rede estratégica de parceiros.
-                </p>
-                <a href="#formulario" class="cta-button">Candidatar-se Agora</a>
+                <h1>Desenvolvemos a inovação que impulsiona a competitividade tecnológica do Brasil</h1>
+                <p class="hero-subtitle">Somos mais de 250 pessoas comprometidas em gerar impacto positivo por meio da tecnologia, conectando parceiros estratégicos para entregar inovação com agilidade.</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card reveal">
+                        <div class="stat-number">20</div>
+                        <div class="stat-label">anos de experiência</div>
+                    </div>
+                    <div class="stat-card reveal">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">projetos de P&D realizados</div>
+                    </div>
+                    <div class="stat-card reveal">
+                        <div class="stat-number">R$ 600M</div>
+                        <div class="stat-label">em recursos captados</div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="section">
+    <div class="container sobre-content">
+        <!-- Título centralizado -->
+        <h2 class="section-title reveal text-center">
+        Business Center for Innovation
+        </h2>
+
+        <!-- Conteúdo em duas colunas -->
+        <div class="sobre-inner reveal">
+        <!-- Coluna de texto -->
+        <div class="sobre-text">
+            <p class="section-subtitle">
+            O BCI é uma Corporate Venture Builder que atua como ponto de conexão entre empresas, startups e instituições para o desenvolvimento de grandes projetos de inovação. 
+            Com uma estrutura ágil e colaborativa, o BCI é responsável por identificar oportunidades, desenhar soluções escaláveis e acelerar a criação de novos negócios, 
+            integrando inteligência de mercado, tecnologia e redes de parceiros para transformar desafios em impacto real. 
+            <br /><br />
+            O BCI atua nos setores de tecnologia, saúde, educação, Indústria 4.0, bioeconomia e agronegócios, com foco em inovação aberta, impacto social e internacionalização.
+            </p>
+             
+            <!-- Logo do BCI -->
+            <div class="bci-logo-wrapper">
+            <img
+                src="BCI_gold.png"
+                alt="Logo BCI"
+                class="bci-logo"
+            />
+            </div>
+            
+        </div>
+
+        <!-- Coluna de imagem -->
+        <div class="sobre-image">
+            <img
+            src="bci.png"
+            alt="Edifício do Business Center for Innovation"
+            />
+        </div>
+        </div>
+    </div>
+    </section>
+
+
+    <!-- Services Section -->
+    <section id="servicos" class="section">
+        <div class="container">
+            <h2 class="section-title reveal">Como Impulsionamos Sua Startup</h2>
+            <p class="section-subtitle reveal">
+                O iRede desenvolveu um ecossistema completo para apoiar empreendedores em todas as etapas da jornada, desde a aceleração e captação de recursos até a internacionalização.
+            </p>
+            
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon">💰</div>
+                    <h3>Captação de Recursos para Scale-ups</h3>
+                    <p>Acesse fontes de financiamento com taxas competitivas e recursos não reembolsáveis para acelerar o seu crescimento. Apoiamos você da captação de recursos à execução e gestão administrativa-financeira.</p>
+                </div>
+                
+                <div class="service-card reveal">
+                    <div class="service-icon">🚀</div>
+                    <h3>Programa de Aceleração</h3>
+                    <p>Para startups em estágio inicial, nossa parceira Denarius apoia na captação de recursos através de sua rede de financiamento, composta por fundos de Venture Capital e investidores-anjo.</p>
+                </div>
+                
+                <div class="service-card reveal">
+                    <div class="service-icon">🤝</div>
+                    <h3>Networking de Alto Valor</h3>
+                    <p>Amplie suas oportunidades de negócio e encontre parceiros estratégicos. Conte com uma ampla rede de especialistas, lideranças empresariais e mentores que ajudarão sua startup a dar o próximo passo.</p>
+                </div>
+                
+                <div class="service-card reveal">
+                    <div class="service-icon">🌍</div>
+                    <h3>Internacionalização</h3>
+                    <p>Você não precisa ser grande para acessar o mercado global. Receba orientação especializada para navegar em diferentes culturas e regulamentações desde o início da sua startup.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: Nosso Framework Estratégico -->
+    <section id="framework" class="framework-section">
+    <div class="container">
+        <h2 class="framework-title">Nosso Framework Estratégico</h2>
+        <p class="framework-subtitle">
+Estratégico para transformar desafios de mercado em oportunidades reais de inovação. Da identificação de tendências à execução de projetos com startups, conectamos empresas, tecnologias e recursos para gerar soluções escaláveis e impacto no ecossistema.
+        </p>
+
+        <div class="framework-grid">
+        <!-- Card 01 -->
+        <div class="framework-card">
+            <div class="framework-step-icon">01</div>
+            <h3 class="framework-card-heading">WHERE TO PLAY</h3>
+            <h4 class="framework-card-title">
+            Mapeamento e Inteligência de Oportunidades
+            </h4>
+            <p class="framework-card-text">
+            Monitoramos continuamente o ecossistema para identificar oportunidades de alto impacto
+            </p>
+        </div>
+
+        <!-- Card 02 -->
+        <div class="framework-card">
+            <div class="framework-step-icon">02</div>
+            <h3 class="framework-card-heading">HOW TO WIN</h3>
+            <h4 class="framework-card-title">
+            Conexão e Cocriação Estratégica
+            </h4>
+            <p class="framework-card-text">
+            Transformamos insights em valor através de gestão, seleção e formação de squads
+            </p>
+        </div>
+
+        <!-- Card 03 -->
+        <div class="framework-card">
+            <div class="framework-step-icon">03</div>
+            <h3 class="framework-card-heading">HOW TO EXECUTE</h3>
+            <h4 class="framework-card-title">
+            Execução, Governança e Escala
+            </h4>
+            <p class="framework-card-text">
+            Apoiamos a execução com aceleração, gestão administrativa-financeira e internacionalização
+            </p>
+        </div>
+        </div>
+    </div>
+
+    <img
+      src="framework.png"
+      alt="Ilustração do Framework Estratégico"
+      class="framework-image"
+    />
+
+    </section>
+
 
     <!-- Form Section -->
     <section id="formulario" class="form-section">
@@ -1100,21 +1731,21 @@
                         <div class="form-section-content hidden">
                             <div class="form-group">
                                 <div class="checkbox-item">
-                                    <input type="checkbox" id="termo1" name="termos" value="informacoes_verdadeiras" required>
+                                    <input type="checkbox" id="termo1" name="termos[]" value="informacoes_verdadeiras" required>
                                     <label for="termo1">Declaro que as informações fornecidas são verdadeiras <span class="required">*</span></label>
                                 </div>
                             </div>
 
                             <div class="form-group">
                                 <div class="checkbox-item">
-                                    <input type="checkbox" id="termo2" name="termos" value="autorizo_contato" required>
+                                    <input type="checkbox" id="termo2" name="termos[]" value="autorizo_contato" required>
                                     <label for="termo2">Autorizo contato via e-mail e WhatsApp <span class="required">*</span></label>
                                 </div>
                             </div>
 
                             <div class="form-group">
                                 <div class="checkbox-item">
-                                    <input type="checkbox" id="termo3" name="termos" value="concordo_termos" required>
+                                    <input type="checkbox" id="termo3" name="termos[]" value="concordo_termos" required>
                                     <label for="termo3">Concordo com os termos de avaliação e possível proposta de equity <span class="required">*</span></label>
                                 </div>
                             </div>
@@ -1128,6 +1759,93 @@
             </div>
         </div>
     </section>
+
+    <!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-container">
+    <!-- Logo -->
+    <div class="footer-section footer-logo">
+      <img
+        src="BCI_gold.png"
+        alt="Logo BCI"
+        class="footer-logo-image"
+      />
+    </div>
+
+    <!-- Sitemap -->
+    <div class="footer-section footer-sitemap">
+      <h4 class="footer-title">Mapa do Site</h4>
+      <ul class="footer-list">
+        <li><a href="#home">Início</a></li>
+        <li><a href="#sobre">Sobre o BCI</a></li>
+        <li><a href="#framework">Framework Estratégico</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+
+    <!-- Contato -->
+    <div class="footer-section footer-contact">
+      <h4 class="footer-title">Contato</h4>
+      <p class="footer-text">
+        Av. Desembargador Moreira, 1300<br />
+        Sala 510 – Torre Norte<br />
+        Fortaleza, CE – Brasil
+      </p>
+      <p class="footer-text">
+        Telefone:
+        <a href="tel:+558598001234">+55 (85) 9800-1234</a>
+      </p>
+      <p class="footer-text">
+        Email:
+        <a href="mailto:contato@bciventures.com.br">contato@bciventures.com.br</a>
+      </p>
+    </div>
+
+    <!-- Redes Sociais -->
+    <div class="footer-section footer-social">
+      <h4 class="footer-title">Siga-nos</h4>
+      <ul class="social-list">
+        <li>
+          <a
+            href="https://www.linkedin.com/company/businesscenterforinnovation/about/"
+            target="_blank"
+            rel="noopener"
+          >
+            <img
+              src="linkedin-icon.png"
+              alt="LinkedIn"
+              class="social-icon"
+            />
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.instagram.com/bci.ventures/"
+            target="_blank"
+            rel="noopener"
+          >
+            <img
+              src="instagram-icon.png"
+              alt="Instagram"
+              class="social-icon"
+            />
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Business Center for Innovation. Todos os direitos reservados.</p>
+    <p>
+      <a href="/politica-privacidade.html">Política de Privacidade</a> |
+      <a href="/termos-uso.html">Termos de Uso</a>
+    </p>
+  </div>
+</footer>
+
+
 
     <script>
         // Toggle form sections
