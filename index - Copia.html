@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCI & iRede - Business Center for Innovation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background: #0a0a0a;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.1) 0%, transparent 50%);
+            animation: gradientShift 20s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { 
+                background: radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.15) 0%, transparent 50%),
+                            radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.15) 0%, transparent 50%),
+                            radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.1) 0%, transparent 50%);
+            }
+            50% { 
+                background: radial-gradient(circle at 80% 20%, rgba(120, 119, 198, 0.15) 0%, transparent 50%),
+                            radial-gradient(circle at 20% 80%, rgba(255, 119, 198, 0.15) 0%, transparent 50%),
+                            radial-gradient(circle at 60% 60%, rgba(120, 219, 255, 0.1) 0%, transparent 50%);
+            }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -8px;
+            left: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .cta-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #ffffff 0%, #a0a0a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 40px;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-top: 80px;
+            padding: 40px 0;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #ffffff 0%, #a0a0a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 80px;
+            line-height: 1.6;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 80px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .service-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 32px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .form-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 60px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .form-subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 60px;
+            font-size: 1.1rem;
+        }
+
+        /* Form Section Toggle */
+        .form-section-toggle {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            margin-bottom: 24px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .form-section-toggle:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-section-header {
+            padding: 24px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .form-section-header:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .toggle-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .form-section-toggle.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .form-section-content {
+            padding: 32px 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 28px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Fix dropdown styling */
+        .form-group select option {
+            background: #1a1a1a;
+            color: white;
+            padding: 12px;
+        }
+
+        .form-group select {
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 20px;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .checkbox-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .checkbox-item input[type="checkbox"],
+        .checkbox-item input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin: 0;
+            accent-color: #667eea;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            font-size: 0.9rem;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 18px 48px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 60px auto 0;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 80px 0 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-section h3 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 24px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            line-height: 1.8;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #ffffff;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .form-container {
+                padding: 40px 24px;
+                margin: 0 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .checkbox-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+        }
+
+        /* Smooth reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg"></div>
+    
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">BCI & iRede</div>
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#formulario">Candidatar-se</a></li>
+            </ul>
+            <a href="#formulario" class="cta-nav">Enviar Proposta</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Desenvolvemos a inovação que impulsiona a competitividade tecnológica do Brasil</h1>
+                <p class="hero-subtitle">Somos mais de 250 pessoas comprometidas em gerar impacto positivo por meio da tecnologia, conectando parceiros estratégicos para entregar inovação com agilidade.</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card reveal">
+                        <div class="stat-number">20</div>
+                        <div class="stat-label">anos de experiência</div>
+                    </div>
+                    <div class="stat-card reveal">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">projetos de P&D realizados</div>
+                    </div>
+                    <div class="stat-card reveal">
+                        <div class="stat-number">R$ 600M</div>
+                        <div class="stat-label">em recursos captados</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="section">
+        <div class="container">
+            <h2 class="section-title reveal">Business Center for Innovation</h2>
+            <p class="section-subtitle reveal">
+                O BCI é uma Corporate Venture Builder que atua como ponto de conexão entre empresas, startups e instituições para o desenvolvimento de grandes projetos de inovação. Com uma estrutura ágil e colaborativa, o BCI é responsável por identificar oportunidades, desenhar soluções escaláveis e acelerar a criação de novos negócios, integrando inteligência de mercado, tecnologia e redes de parceiros para transformar desafios em impacto real. O BCI atua nos setores de tecnologia, saúde, educação, Indústria 4.0, bioeconomia e agronegócios, com foco em inovação aberta, impacto social e internacionalização.
+            </p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicos" class="section">
+        <div class="container">
+            <h2 class="section-title reveal">Como Impulsionamos Sua Startup</h2>
+            <p class="section-subtitle reveal">
+                O iRede desenvolveu um ecossistema completo para apoiar empreendedores em todas as etapas da jornada, desde a aceleração e captação de recursos até a internacionalização.
+            </p>
+            
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon">💰</div>
+                    <h3>Captação de Recursos para Scale-ups</h3>
+                    <p>Acesse fontes de financiamento com taxas competitivas e recursos não reembolsáveis para acelerar o seu crescimento. Apoiamos você da captação de recursos à execução e gestão administrativa-financeira.</p>
+                </div>
+                
+                <div class="service-card reveal">
+                    <div class="service-icon">🚀</div>
+                    <h3>Programa de Aceleração</h3>
+                    <p>Para startups em estágio inicial, nossa parceira Denarius apoia na captação de recursos através de sua rede de financiamento, composta por fundos de Venture Capital e investidores-anjo.</p>
+                </div>
+                
+                <div class="service-card reveal">
+                    <div class="service-icon">🤝</div>
+                    <h3>Networking de Alto Valor</h3>
+                    <p>Amplie suas oportunidades de negócio e encontre parceiros estratégicos. Conte com uma ampla rede de especialistas, lideranças empresariais e mentores que ajudarão sua startup a dar o próximo passo.</p>
+                </div>
+                
+                <div class="service-card reveal">
+                    <div class="service-icon">🌍</div>
+                    <h3>Internacionalização</h3>
+                    <p>Você não precisa ser grande para acessar o mercado global. Receba orientação especializada para navegar em diferentes culturas e regulamentações desde o início da sua startup.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section id="formulario" class="form-section">
+        <div class="container">
+            <div class="form-container">
+                <h2 class="form-title">Formulário de Seleção de Startups</h2>
+                <p class="form-subtitle">Preencha as informações abaixo para que possamos avaliar sua startup e identificar as melhores oportunidades de colaboração.</p>
+                
+                <form id="startupForm">
+                    <!-- Dados do Representante -->
+                    <div class="form-section-toggle active">
+                        <div class="form-section-header" onclick="toggleSection(this)">
+                            <span>📋 Dados do Representante</span>
+                            <div class="toggle-icon">▼</div>
+                        </div>
+                        <div class="form-section-content">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nome">Nome Completo *</label>
+                                    <input type="text" id="nome" name="nome" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cpf">CPF *</label>
+                                    <input type="text" id="cpf" name="cpf" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nascimento">Data de Nascimento *</label>
+                                    <input type="date" id="nascimento" name="nascimento" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="telefone">Telefone (WhatsApp) *</label>
+                                    <input type="tel" id="telefone" name="telefone" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">Email de contato *</label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cidade">Cidade/Estado *</label>
+                                    <input type="text" id="cidade" name="cidade" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sobre a Startup -->
+                    <div class="form-section-toggle">
+                        <div class="form-section-header" onclick="toggleSection(this)">
+                            <span>🚀 Sobre a Startup</span>
+                            <div class="toggle-icon">▼</div>
+                        </div>
+                        <div class="form-section-content hidden">
+                            <div class="form-group">
+                                <label for="nomeStartup">Nome da Startup *</label>
+                                <input type="text" id="nomeStartup" name="nomeStartup" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="descricao">Descreva o que sua startup faz (máx. 250 caracteres) *</label>
+                                <textarea id="descricao" name="descricao" maxlength="250" rows="3" placeholder="Breve explicação sobre a solução oferecida" required></textarea>
+                                <small style="color: rgba(255,255,255,0.6); font-size: 0.85rem;">Restam <span id="charCount">250</span> caracteres</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Propósito e Tecnologia -->
+                    <div class="form-section-toggle">
+                        <div class="form-section-header" onclick="toggleSection(this)">
+                            <span>⚡ Propósito e Tecnologia</span>
+                            <div class="toggle-icon">▼</div>
+                        </div>
+                        <div class="form-section-content hidden">
+                            <div class="form-group">
+                                <label>Qual problema sua startup resolve? *</label>
+                                <div class="checkbox-grid">
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="prob1" name="problema" value="acesso_limitado" required>
+                                        <label for="prob1">Acesso limitado a serviços</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="prob2" name="problema" value="baixa_eficiencia" required>
+                                        <label for="prob2">Baixa eficiência em processos</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="prob3" name="problema" value="altos_custos" required>
+                                        <label for="prob3">Altos custos ou ineficiência econômica</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="prob4" name="problema" value="falta_digitalizacao" required>
+                                        <label for="prob4">Falta de digitalização</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="prob5" name="problema" value="outro" required>
+                                        <label for="prob5">Outro</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Qual é a base tecnológica da sua solução? *</label>
+                                <div class="checkbox-grid">
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="tech1" name="tecnologia" value="saas" required>
+                                        <label for="tech1">Software como Serviço (SaaS)</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="tech2" name="tecnologia" value="mobile" required>
+                                        <label for="tech2">Aplicativo Mobile</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="tech3" name="tecnologia" value="iot" required>
+                                        <label for="tech3">IoT (Internet das Coisas)</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="tech4" name="tecnologia" value="ia" required>
+                                        <label for="tech4">Inteligência Artificial</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="tech5" name="tecnologia" value="blockchain" required>
+                                        <label for="tech5">Blockchain</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="tech6" name="tecnologia" value="cloud" required>
+                                        <label for="tech6">Computação em Nuvem</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="tech7" name="tecnologia" value="outra" required>
+                                        <label for="tech7">Outra</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Qual o estágio da sua solução? *</label>
+                                <div class="checkbox-grid">
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="estagio1" name="estagio" value="ideacao" required>
+                                        <label for="estagio1">Ideação (sem protótipo)</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="estagio2" name="estagio" value="mvp" required>
+                                        <label for="estagio2">MVP (protótipo funcional)</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="estagio3" name="estagio" value="mvp_validado" required>
+                                        <label for="estagio3">MVP validado com usuários</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="estagio4" name="estagio" value="faturamento" required>
+                                        <label for="estagio4">Produto com faturamento recorrente</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="estagio5" name="estagio" value="escalando" required>
+                                        <label for="estagio5">Produto escalando</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Clientes e Mercado -->
+                    <div class="form-section-toggle">
+                        <div class="form-section-header" onclick="toggleSection(this)">
+                            <span>👥 Clientes e Mercado</span>
+                            <div class="toggle-icon">▼</div>
+                        </div>
+                        <div class="form-section-content hidden">
+                            <div class="form-group">
+                                <label>Quem é seu público-alvo principal? *</label>
+                                <div class="checkbox-grid">
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="publico1" name="publico" value="b2c" required>
+                                        <label for="publico1">Pessoa física (B2C)</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="publico2" name="publico" value="b2b" required>
+                                        <label for="publico2">Empresas (B2B)</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="publico3" name="publico" value="b2g" required>
+                                        <label for="publico3">Governo (B2G)</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="publico4" name="publico" value="ongs" required>
+                                        <label for="publico4">ONGs / Terceiro Setor</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="publico5" name="publico" value="outro_publico" required>
+                                        <label for="publico5">Outro</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Como pretende alcançar seus clientes? *</label>
+                                <div class="checkbox-grid">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="canal1" name="canais" value="midias_sociais">
+                                        <label for="canal1">Mídias sociais / Ads</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="canal2" name="canais" value="vendas_diretas">
+                                        <label for="canal2">Vendas diretas / SDR</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="canal3" name="canais" value="parcerias">
+                                        <label for="canal3">Parcerias estratégicas</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="canal4" name="canais" value="marketing_conteudo">
+                                        <label for="canal4">Marketing de conteúdo</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="canal5" name="canais" value="marketplace">
+                                        <label for="canal5">Marketplace / App stores</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="canal6" name="canais" value="outro_canal">
+                                        <label for="canal6">Outro</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Análise de Mercado -->
+                    <div class="form-section-toggle">
+                        <div class="form-section-header" onclick="toggleSection(this)">
+                            <span>📊 Análise de Mercado</span>
+                            <div class="toggle-icon">▼</div>
+                        </div>
+                        <div class="form-section-content hidden">
+                            <div class="form-group">
+                                <label for="tam">Tamanho estimado do mercado total (TAM) *</label>
+                                <select id="tam" name="tam" required>
+                                    <option value="">Selecione uma opção</option>
+                                    <option value="ate_10mi">Até R$10 milhões</option>
+                                    <option value="10_50mi">R$10 a R$50 milhões</option>
+                                    <option value="50_200mi">R$50 a R$200 milhões</option>
+                                    <option value="acima_200mi">Acima de R$200 milhões</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sam">Mercado que consegue atingir com sua solução atual (SAM) *</label>
+                                <select id="sam" name="sam" required>
+                                    <option value="">Selecione uma opção</option>
+                                    <option value="ate_1mi">Até R$1 milhão</option>
+                                    <option value="1_5mi">R$1 a R$5 milhões</option>
+                                    <option value="5_20mi">R$5 a R$20 milhões</option>
+                                    <option value="acima_20mi">Acima de R$20 milhões</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="som">Mercado que pode capturar nos próximos 2 anos (SOM) *</label>
+                                <select id="som" name="som" required>
+                                    <option value="">Selecione uma opção</option>
+                                    <option value="ate_100k">Até R$100 mil</option>
+                                    <option value="100k_500k">R$100 mil a R$500 mil</option>
+                                    <option value="500k_1mi">R$500 mil a R$1 milhão</option>
+                                    <option value="acima_1mi">Acima de R$1 milhão</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Concorrência e Diferencial -->
+                    <div class="form-section-toggle">
+                        <div class="form-section-header" onclick="toggleSection(this)">
+                            <span>⚔️ Concorrência e Diferencial</span>
+                            <div class="toggle-icon">▼</div>
+                        </div>
+                        <div class="form-section-content hidden">
+                            <div class="form-group">
+                                <label for="concorrentes">Principais concorrentes *</label>
+                                <textarea id="concorrentes" name="concorrentes" rows="3" placeholder="Liste pelo menos um concorrente direto e um indireto" required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Principal diferencial competitivo *</label>
+                                <div class="checkbox-grid">
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="diff1" name="diferencial" value="preco" required>
+                                        <label for="diff1">Preço competitivo</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="diff2" name="diferencial" value="tecnologia" required>
+                                        <label for="diff2">Tecnologia proprietária</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="diff3" name="diferencial" value="facilidade" required>
+                                        <label for="diff3">Facilidade de uso</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="diff4" name="diferencial" value="resultados" required>
+                                        <label for="diff4">Resultados comprovados</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="diff5" name="diferencial" value="escalabilidade" required>
+                                        <label for="diff5">Escalabilidade</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="diff6" name="diferencial" value="outro_diff" required>
+                                        <label for="diff6">Outro</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Finanças e Investimento -->
+                    <div class="form-section-toggle">
+                        <div class="form-section-header" onclick="toggleSection(this)">
+                            <span>💰 Finanças e Investimento</span>
+                            <div class="toggle-icon">▼</div>
+                        </div>
+                        <div class="form-section-content hidden">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="faturamento_atual">Faturamento atual *</label>
+                                    <select id="faturamento_atual" name="faturamento_atual" required>
+                                        <option value="">Selecione uma opção</option>
+                                        <option value="ainda_nao">Ainda não</option>
+                                        <option value="ate_10k">Até R$10 mil/mês</option>
+                                        <option value="10k_50k">R$10 a R$50 mil/mês</option>
+                                        <option value="acima_50k">Acima de R$50 mil/mês</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="previsao_faturamento">Previsão de faturamento em 3 anos *</label>
+                                    <select id="previsao_faturamento" name="previsao_faturamento" required>
+                                        <option value="">Selecione uma opção</option>
+                                        <option value="ate_500k">Até R$500 mil</option>
+                                        <option value="500k_1mi">R$500 mil a R$1 milhão</option>
+                                        <option value="1mi_5mi">R$1 a R$5 milhões</option>
+                                        <option value="acima_5mi">Acima de R$5 milhões</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="valuation">Valuation atual (pré-money) *</label>
+                                    <select id="valuation" name="valuation" required>
+                                        <option value="">Selecione uma opção</option>
+                                        <option value="nao_definido">Não definido</option>
+                                        <option value="ate_2mi">Até R$2 milhões</option>
+                                        <option value="2mi_5mi">R$2 a R$5 milhões</option>
+                                        <option value="acima_5mi">Acima de R$5 milhões</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="investimento_desejado">Investimento desejado BCI/iRede *</label>
+                                    <select id="investimento_desejado" name="investimento_desejado" required>
+                                        <option value="">Selecione uma opção</option>
+                                        <option value="50k">R$50 mil</option>
+                                        <option value="100k">R$100 mil</option>
+                                        <option value="250k">R$250 mil</option>
+                                        <option value="500k">R$500 mil</option>
+                                        <option value="1mi_mais">R$1 milhão ou mais</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="recursos_disponiveis">Recursos disponíveis e fonte *</label>
+                                <textarea id="recursos_disponiveis" name="recursos_disponiveis" rows="3" placeholder="Ex: R$10 mil - economia própria / R$20 mil - edital CNPq" required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="captacao_anterior">Captação de recursos externos anterior *</label>
+                                <select id="captacao_anterior" name="captacao_anterior" required>
+                                    <option value="">Selecione uma opção</option>
+                                    <option value="nao">Não</option>
+                                    <option value="editais">Editais públicos</option>
+                                    <option value="anjo">Investidor anjo</option>
+                                    <option value="fundos">Fundos / Pré-Seed / Seed</option>
+                                    <option value="serie_a">Série A ou superior</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Riscos e Regulatórios -->
+                    <div class="form-section-toggle">
+                        <div class="form-section-header" onclick="toggleSection(this)">
+                            <span>⚠️ Riscos e Regulatórios</span>
+                            <div class="toggle-icon">▼</div>
+                        </div>
+                        <div class="form-section-content hidden">
+                            <div class="form-group">
+                                <label>Principais riscos do projeto *</label>
+                                <div class="checkbox-grid">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="risco1" name="riscos" value="regulatorios">
+                                        <label for="risco1">Regulatórios (Anvisa, BACEN, etc.)</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="risco2" name="riscos" value="juridicos">
+                                        <label for="risco2">Jurídicos (contratuais, propriedade intelectual)</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="risco3" name="riscos" value="tecnicos">
+                                        <label for="risco3">Técnicos (desenvolvimento ou operação)</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="risco4" name="riscos" value="mercado">
+                                        <label for="risco4">Mercado (validação ou demanda)</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="risco5" name="riscos" value="financeiros">
+                                        <label for="risco5">Financeiros (recursos, precificação)</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="risco6" name="riscos" value="outro_risco">
+                                        <label for="risco6">Outro</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="estrutura_juridica">Estrutura jurídica da startup *</label>
+                                <select id="estrutura_juridica" name="estrutura_juridica" required>
+                                    <option value="">Selecione uma opção</option>
+                                    <option value="sim_completa">Sim, com contrato social e regime tributário definidos</option>
+                                    <option value="sim_simplificada">Sim, mas em estrutura simplificada (MEI ou informal)</option>
+                                    <option value="ainda_nao">Ainda não</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Equipe -->
+                    <div class="form-section-toggle">
+                        <div class="form-section-header" onclick="toggleSection(this)">
+                            <span>👨‍💼 Equipe</span>
+                            <div class="toggle-icon">▼</div>
+                        </div>
+                        <div class="form-section-content hidden">
+                            <div class="form-group">
+                                <label for="numero_integrantes">Número total de integrantes *</label>
+                                <input type="number" id="numero_integrantes" name="numero_integrantes" min="1" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="linkedin_equipe">Perfis do LinkedIn da equipe *</label>
+                                <textarea id="linkedin_equipe" name="linkedin_equipe" rows="3" placeholder="URLs dos perfis no LinkedIn" required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="experiencia_equipe">Experiência, formação e carga horária *</label>
+                                <textarea id="experiencia_equipe" name="experiencia_equipe" rows="4" placeholder="Descreva a experiência, formação e carga horária de cada membro" required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="vinculo_parentesco">Vínculo de parentesco com colaborador BCI/iRede *</label>
+                                <select id="vinculo_parentesco" name="vinculo_parentesco" required>
+                                    <option value="">Selecione uma opção</option>
+                                    <option value="nao">Não</option>
+                                    <option value="sim">Sim</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Envolvimento com BCI/iRede -->
+                    <div class="form-section-toggle">
+                        <div class="form-section-header" onclick="toggleSection(this)">
+                            <span>🤝 Envolvimento com BCI/iRede</span>
+                            <div class="toggle-icon">▼</div>
+                        </div>
+                        <div class="form-section-content hidden">
+                            <div class="form-group">
+                                <label>Tipo de apoio desejado *</label>
+                                <div class="checkbox-grid">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="apoio1" name="tipo_apoio" value="planejamento">
+                                        <label for="apoio1">Planejamento estratégico</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="apoio2" name="tipo_apoio" value="juridico">
+                                        <label for="apoio2">Apoio jurídico e societário</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="apoio3" name="tipo_apoio" value="produto">
+                                        <label for="apoio3">Desenvolvimento de produto</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="apoio4" name="tipo_apoio" value="tecnologia">
+                                        <label for="apoio4">Tecnologia e infraestrutura</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="apoio5" name="tipo_apoio" value="captacao">
+                                        <label for="apoio5">Captação de recursos</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="apoio6" name="tipo_apoio" value="comercial">
+                                        <label for="apoio6">Comercial e marketing</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="apoio7" name="tipo_apoio" value="internacionalizacao">
+                                        <label for="apoio7">Internacionalização</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="nivel_envolvimento">Nível de envolvimento esperado *</label>
+                                <select id="nivel_envolvimento" name="nivel_envolvimento" required>
+                                    <option value="">Selecione uma opção</option>
+                                    <option value="apoio_pontual">Apoio pontual (mentorias e conexões)</option>
+                                    <option value="consultoria">Consultoria recorrente</option>
+                                    <option value="squad_parcial">Squad parcial (parceria técnica)</option>
+                                    <option value="time_dedicado">Time dedicado (mão na massa)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Anexos -->
+                    <div class="form-section-toggle">
+                        <div class="form-section-header" onclick="toggleSection(this)">
+                            <span>📎 Anexos (Opcional)</span>
+                            <div class="toggle-icon">▼</div>
+                        </div>
+                        <div class="form-section-content hidden">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="pitch_deck">Pitch Deck</label>
+                                    <input type="file" id="pitch_deck" name="pitch_deck" accept=".pdf,.ppt,.pptx">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="cap_table">Cap Table</label>
+                                    <input type="file" id="cap_table" name="cap_table" accept=".pdf,.xls,.xlsx">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="plano_financeiro">Plano Financeiro</label>
+                                    <input type="file" id="plano_financeiro" name="plano_financeiro" accept=".pdf,.xls,.xlsx">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="mvp_links">MVP / Links de protótipo</label>
+                                    <input type="url" id="mvp_links" name="mvp_links" placeholder="https://exemplo.com">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Termos Finais -->
+                    <div class="form-section-toggle">
+                        <div class="form-section-header" onclick="toggleSection(this)">
+                            <span>✅ Termos Finais</span>
+                            <div class="toggle-icon">▼</div>
+                        </div>
+                        <div class="form-section-content hidden">
+                            <div class="form-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="termo1" name="termos" value="informacoes_verdadeiras" required>
+                                    <label for="termo1">Declaro que as informações são verdadeiras *</label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="termo2" name="termos" value="autorizo_contato" required>
+                                    <label for="termo2">Autorizo contato via e-mail e WhatsApp *</label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="termo3" name="termos" value="concordo_termos" required>
+                                    <label for="termo3">Concordo com os termos de avaliação e possível proposta de equity *</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Enviar Candidatura</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>BCI & iRede</h3>
+                    <p>Desenvolvemos a inovação que impulsiona a competitividade tecnológica do Brasil.</p>
+                    <p>Somos mais de 250 pessoas comprometidas em gerar impacto positivo por meio da tecnologia, conectando parceiros estratégicos para entregar inovação com agilidade.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <p>Email: contato@bci-irede.com.br</p>
+                    <p>Telefone: (11) 1234-5678</p>
+                    <p>São Paulo, SP - Brasil</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Setores de Atuação</h3>
+                    <p>Tecnologia • Saúde • Educação</p>
+                    <p>Indústria 4.0 • Bioeconomia</p>
+                    <p>Agronegócios</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 BCI & iRede. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle form sections
+        function toggleSection(header) {
+            const toggle = header.parentElement;
+            const content = toggle.querySelector('.form-section-content');
+            const isActive = toggle.classList.contains('active');
+            
+            if (isActive) {
+                toggle.classList.remove('active');
+                content.classList.add('hidden');
+            } else {
+                toggle.classList.add('active');
+                content.classList.remove('hidden');
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Character counter for description field
+        const descricaoField = document.getElementById('descricao');
+        const charCount = document.getElementById('charCount');
+        
+        if (descricaoField && charCount) {
+            descricaoField.addEventListener('input', function() {
+                const remaining = 250 - this.value.length;
+                charCount.textContent = remaining;
+                
+                if (remaining < 0) {
+                    this.value = this.value.substring(0, 250);
+                    charCount.textContent = 0;
+                }
+                
+                if (remaining < 50) {
+                    charCount.style.color = '#ff6b6b';
+                } else {
+                    charCount.style.color = 'rgba(255,255,255,0.6)';
+                }
+            });
+        }
+
+        // Form submission handler
+        document.getElementById('startupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show loading state
+            const submitBtn = document.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Enviando...';
+            submitBtn.disabled = true;
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const data = {};
+            
+            // Handle regular inputs and multiple checkboxes
+            for (let [key, value] of formData.entries()) {
+                if (data[key]) {
+                    if (Array.isArray(data[key])) {
+                        data[key].push(value);
+                    } else {
+                        data[key] = [data[key], value];
+                    }
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            // Simulate form submission
+            setTimeout(() => {
+                // Show success message
+                const successMessage = document.createElement('div');
+                successMessage.innerHTML = `
+                    <div style="
+                        position: fixed;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                        color: white;
+                        padding: 40px;
+                        border-radius: 20px;
+                        text-align: center;
+                        z-index: 10000;
+                        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+                        backdrop-filter: blur(20px);
+                    ">
+                        <div style="font-size: 48px; margin-bottom: 20px;">🎉</div>
+                        <h3 style="margin-bottom: 16px; font-size: 24px;">Formulário Enviado com Sucesso!</h3>
+                        <p style="margin-bottom: 24px; opacity: 0.9;">Em breve nossa equipe entrará em contato.</p>
+                        <button onclick="this.parentElement.parentElement.remove()" style="
+                            background: rgba(255,255,255,0.2);
+                            border: none;
+                            color: white;
+                            padding: 12px 24px;
+                            border-radius: 25px;
+                            cursor: pointer;
+                            font-weight: 600;
+                        ">Fechar</button>
+                    </div>
+                    <div style="
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        background: rgba(0,0,0,0.5);
+                        z-index: 9999;
+                    " onclick="this.parentElement.remove()"></div>
+                `;
+                
+                document.body.appendChild(successMessage);
+                
+                // Reset form
+                this.reset();
+                
+                // Reset button
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                
+                // Log form data for debugging
+                console.log('Form data submitted:', data);
+                
+            }, 2000);
+        });
+
+        // Scroll reveal animation
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            reveals.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(10, 10, 10, 0.95)';
+            } else {
+                header.style.background = 'rgba(10, 10, 10, 0.8)';
+            }
+        });
+
+        // Mobile menu toggle (if needed)
+        const mobileMenuBtn = document.createElement('button');
+        mobileMenuBtn.innerHTML = '☰';
+        mobileMenuBtn.style.cssText = `
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        `;
+
+        // Add mobile menu functionality for smaller screens
+        if (window.innerWidth <= 768) {
+            const nav = document.querySelector('nav');
+            const navLinks = document.querySelector('.nav-links');
+            
+            nav.appendChild(mobileMenuBtn);
+            mobileMenuBtn.style.display = 'block';
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.width = '100%';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.background = 'rgba(10, 10, 10, 0.95)';
+                navLinks.style.padding = '20px';
+            });
+        }
+
+        // Add active nav link highlighting
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.style.color = 'rgba(255, 255, 255, 0.8)';
+                if (link.getAttribute('href') === '#' + current) {
+                    link.style.color = '#ffffff';
+                }
+            });
+        });
+
+        // Enhanced file input styling
+        document.querySelectorAll('input[type="file"]').forEach(input => {
+            input.addEventListener('change', function() {
+                const fileName = this.files[0]?.name || 'Nenhum arquivo selecionado';
+                
+                // Create or update file name display
+                let fileDisplay = this.nextElementSibling;
+                if (!fileDisplay || !fileDisplay.classList.contains('file-display')) {
+                    fileDisplay = document.createElement('div');
+                    fileDisplay.className = 'file-display';
+                    fileDisplay.style.cssText = `
+                        margin-top: 8px;
+                        padding: 8px 12px;
+                        background: rgba(255,255,255,0.1);
+                        border-radius: 6px;
+                        font-size: 0.85rem;
+                        color: rgba(255,255,255,0.7);
+                    `;
+                    this.parentNode.insertBefore(fileDisplay, this.nextSibling);
+                }
+                
+                fileDisplay.textContent = fileName;
+            });
+        });
+
+        // Form validation enhancements
+        function validateForm() {
+            const requiredFields = document.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.style.borderColor = '#ff6b6b';
+                    isValid = false;
+                } else {
+                    field.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+                }
+            });
+            
+            return isValid;
+        }
+
+        // Add real-time validation
+        document.querySelectorAll('[required]').forEach(field => {
+            field.addEventListener('blur', function() {
+                if (!this.value.trim()) {
+                    this.style.borderColor = '#ff6b6b';
+                } else {
+                    this.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+                }
+            });
+            
+            field.addEventListener('input', function() {
+                if (this.value.trim()) {
+                    this.style.borderColor = '#667eea';
+                }
+            });
+        });
+
+        // Initialize animations and effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Trigger initial reveal
+            revealOnScroll();
+            
+            // Add stagger effect to service cards
+            const serviceCards = document.querySelectorAll('.service-card');
+            serviceCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            // Add stagger effect to stat cards
+            const statCards = document.querySelectorAll('.stat-card');
+            statCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.2}s`;
+            });
+        });
+    </script>
+</body>
+</html>
+                
