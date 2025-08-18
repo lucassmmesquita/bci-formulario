@@ -122,7 +122,7 @@ try {
     // Campos obrigatórios
     $requiredFields = [
         'nome', 'cpf', 'nascimento', 'telefone', 'email', 'cidade',
-        'nomeStartup', 'descricao', 'problema', 'tecnologia', 'estagio',
+        'nomeStartup', 'descricao', 'setorStartup', 'problema', 'tecnologia', 'estagio',
         'tam', 'sam', 'som', 'concorrentes', 'diferencial',
         'faturamento_atual', 'previsao_faturamento', 'valuation', 
         'investimento_desejado', 'recursos_disponiveis', 'captacao_anterior',
@@ -147,21 +147,30 @@ try {
     
     // Processar arrays (checkboxes múltiplos)
     // Sempre transforme em array e então em JSON
+    
     $arrayFields = ['canais', 'riscos', 'tipo_apoio', 'termos'];
     foreach ($arrayFields as $field) {
-        if (isset($data[$field])) {
-            // Se veio único valor, torne-o array de um elemento
-            if (!is_array($data[$field])) {
-                $data[$field] = [ $data[$field] ];
-            }
-            // Agora codifique em JSON
+        if (isset($data[$field]) && is_array($data[$field])) {
+            // Se veio como array, codifique em JSON
             $data[$field] = json_encode($data[$field], JSON_UNESCAPED_UNICODE);
         } else {
             // Nenhum checkbox marcado → array vazio
             $data[$field] = json_encode([], JSON_UNESCAPED_UNICODE);
         }
     }
-    
+    /*
+
+    $arrayFields = ['canais', 'riscos', 'tipo_apoio', 'termos'];
+    foreach ($arrayFields as $field) {
+        if (isset($data[$field])) {
+            if (is_array($data[$field])) {
+                $data[$field] = json_encode($data[$field]);
+            }
+        } else {
+            $data[$field] = json_encode([]);
+        }
+    }
+    */
     // Processar arquivos para JSON
     $data['pitch_deck'] = json_encode($uploadedFiles['pitch_deck'] ?? []);
     $data['cap_table'] = json_encode($uploadedFiles['cap_table'] ?? []);
@@ -170,7 +179,7 @@ try {
     // SQL de inserção
     $sql = "INSERT INTO formulario_startups_bci (
         nome, cpf, nascimento, telefone, email, cidade,
-        nome_startup, descricao, problema, problema_outro,
+        nome_startup, descricao, setorStartup, problema, problema_outro,
         tecnologia, tecnologia_outra, estagio, publico, publico_outro,
         canais, tam, sam, som, concorrentes, diferencial, diferencial_outro,
         faturamento_atual, previsao_faturamento, valuation, investimento_desejado,
@@ -181,7 +190,7 @@ try {
         data_criacao
     ) VALUES (
         :nome, :cpf, :nascimento, :telefone, :email, :cidade,
-        :nome_startup, :descricao, :problema, :problema_outro,
+        :nome_startup, :descricao, :setorStartup, :problema, :problema_outro,
         :tecnologia, :tecnologia_outra, :estagio, :publico, :publico_outro,
         :canais, :tam, :sam, :som, :concorrentes, :diferencial, :diferencial_outro,
         :faturamento_atual, :previsao_faturamento, :valuation, :investimento_desejado,
@@ -204,6 +213,8 @@ try {
         ':cidade' => $data['cidade'],
         ':nome_startup' => $data['nomeStartup'],
         ':descricao' => $data['descricao'],
+        ':setorStartup' => $data['setorStartup'],
+        
         ':problema' => $data['problema'],
         ':problema_outro' => $data['problema_outro'] ?? null,
         ':tecnologia' => $data['tecnologia'],

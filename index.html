@@ -77,7 +77,7 @@
             height: 50px;                 /* idem acima */
             background: url('BCI_Logo_C.svg') no-repeat center;
             background-size: contain;     /* mantém a proporção, ajustando dentro da área */
-            text-indent: -9999px;         /* esconde o texto “BCI & iRede” */
+            text-indent: -9999px;         /* esconde o texto “BCI */
             overflow: hidden;
         }
 
@@ -265,43 +265,45 @@
         line-height: 1.6;
         }
 
-        /* Services Grid */
+        /* Services Grid 3x3 */
         .services-grid {
-        display: grid;
-        /* Exatamente 2 colunas, cada uma com pelo menos 450px */
-        grid-template-columns: repeat(2, minmax(450px, 1fr));
-        gap: 40px;
-        /* Centraliza o grid e controla a largura máxima */
-        margin: 80px auto 0;
-        max-width: calc(2 * 450px + 1 * 40px);
-        padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 80px auto 0;
+            max-width: 1200px;
+            padding: 0 20px;
         }
 
         @media (max-width: 1024px) {
-        .services-grid {
-            /* Em tablets, cabe quantos cards de 350px couberem */
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            max-width: 100%;
-        }
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
         }
 
         @media (max-width: 768px) {
-        .services-grid {
-            /* Em smartphones, 1 coluna só */
-            grid-template-columns: 1fr;
-        }
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
         }
 
         /* Service Card */
         .service-card {
-        background: rgba(255, 255, 255, 0.05);
-        padding: 40px;
-        border-radius: 24px;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(20px);
-        transition: all 0.3s ease;
-        position: relative;
-        overflow: hidden;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px; /* MUDAR PARA: 35px 25px */
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            /* ADICIONAR: */
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
         }
 
         .service-card::before {
@@ -327,124 +329,230 @@
         }
 
         .service-icon {
-        width: 80px;
-        height: 80px;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        border-radius: 20px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: 24px;
-        font-size: 32px;
-        color: white;
-        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            width: 80px; /* MUDAR PARA: 70px */
+            height: 80px; /* MUDAR PARA: 70px */
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px; /* MUDAR PARA: 18px */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px; /* MUDAR PARA: 20px */
+            font-size: 32px; /* MUDAR PARA: 28px */
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            /* ADICIONAR: */
+            flex-shrink: 0;
         }
 
+
         .service-card h3 {
-        font-size: 1.5rem;
-        margin-bottom: 16px;
-        color: #ffffff;
-        font-weight: 700;
+            font-size: 1.5rem; /* MUDAR PARA: 1.3rem */
+            margin-bottom: 16px; /* MUDAR PARA: 14px */
+            color: #ffffff;
+            font-weight: 700;
+            /* ADICIONAR: */
+            line-height: 1.3;
         }
 
         .service-card p {
-        color: rgba(255, 255, 255, 0.7);
-        line-height: 1.6;
-        font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            font-size: 1rem; /* MUDAR PARA: 0.95rem */
+            /* ADICIONAR: */
+            flex-grow: 1;
         }
 
        
 
         /* Framework Section */
         .framework-section {
-        padding: 120px 0;
-        background: #f9f9f9;
+            padding: 120px 0;
+            background: #f9f9f9;
+            position: relative;
         }
 
         .framework-title {
-        font-size: clamp(3.5rem, 5vw, 2.5rem);
-        font-weight: 800;
-        text-align: center;
-        margin-bottom: 12px;
-        color: #111;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 24px;
+            color: #111;
         }
 
         .framework-subtitle {
-        font-size: 1.2rem;
-        color: #666;
-        text-align: center;
-        max-width: 700px;
-        margin: 0 auto 60px;
-        line-height: 1.6;
+            font-size: 1.2rem;
+            color: #666;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 60px;
+            line-height: 1.6;
         }
 
         /* Grid 3 colunas, cai para 1 coluna em mobile */
         .framework-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 40px;
-        margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         /* Card */
         .framework-card {
-        background: #fff;
-        border-radius: 16px;
-        padding: 40px 24px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        text-align: center;
-        transition: transform .3s, box-shadow .3s;
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
         }
+
         .framework-card:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+            border-color: rgba(102, 126, 234, 0.2);
+        }
+
+        .framework-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .framework-card:hover::before {
+            opacity: 1;
         }
 
         /* Círculo com número */
         .framework-step-icon {
-        width: 56px;
-        height: 56px;
-        background: #007bff;
-        color: #fff;
-        border-radius: 50%;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.125rem;
-        font-weight: 700;
-        margin-bottom: 16px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
         }
 
         /* Título pequeno azul */
         .framework-card-heading {
-        font-size: 0.85rem;
-        font-weight: 600;
-        color: #007bff;
-        text-transform: uppercase;
-        margin-bottom: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #667eea;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
         }
 
         /* Título grande */
         .framework-card-title {
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: #111;
-        margin-bottom: 16px;
-        line-height: 1.3;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 16px;
+            line-height: 1.3;
         }
 
         /* Texto descritivo */
         .framework-card-text {
-        font-size: 1rem;
-        color: #555;
-        line-height: 1.6;
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        /* Detalhes expandidos */
+        .framework-details {
+            text-align: left;
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .framework-details ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .framework-details li {
+            font-size: 0.95rem;
+            color: #444;
+            line-height: 1.5;
+            margin-bottom: 12px;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .framework-details li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .framework-details li:last-child {
+            margin-bottom: 0;
+        }
+
+        .framework-image {
+            display: block;
+            margin: 60px auto 0;
+            max-width: 1280px;
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
         }
 
         /* Responsividade */
         @media (max-width: 768px) {
-        .framework-grid {
-            grid-template-columns: 1fr;
+            .framework-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .framework-card {
+                padding: 30px 25px;
+            }
+            
+            .framework-title {
+                font-size: 2.5rem;
+            }
+            
+            .framework-subtitle {
+                font-size: 1.1rem;
+            }
         }
+
+        @media (max-width: 480px) {
+            .framework-details {
+                padding: 16px;
+            }
+            
+            .framework-details li {
+                padding-left: 20px;
+            }
         }
 
         .framework-image {
@@ -458,9 +566,10 @@
         /* Form Section */
         .form-section {
             background: rgba(0, 0, 0, 0.5);
-            padding: 120px 0;
+            padding: 60px 0; /* Reduzido de 120px para móveis */
             position: relative;
         }
+
 
         .form-container {
             max-width: 1000px;
@@ -469,10 +578,10 @@
             border-radius: 32px;
             border: 1px solid rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(20px);
-            padding: 60px;
+            padding: 40px; /* Reduzido de 60px */
             box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            width: 95%; /* Adiciona largura relativa */
         }
-
         .form-title {
             font-size: 2.5rem;
             font-weight: 800;
@@ -544,14 +653,68 @@
             background: rgba(0, 0, 0, 0.2);
         }
 
+
+        /* Media Queries para Responsividade */
+        @media (max-width: 768px) {
+            .form-section {
+                padding: 40px 0; /* Menos padding vertical em móveis */
+            }
+            
+            .form-container {
+                padding: 20px; /* Padding interno menor */
+                border-radius: 20px; /* Border radius menor */
+                width: 95%; /* Garante que use quase toda a largura */
+                margin: 0 auto;
+            }
+            
+            .form-title {
+                font-size: 2rem; /* Título menor em móveis */
+            }
+            
+            .form-subtitle {
+                font-size: 1rem; /* Subtítulo menor */
+                margin-bottom: 40px; /* Menos espaço */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .form-container {
+                padding: 15px; /* Padding ainda menor para telas muito pequenas */
+                width: 98%; /* Usa quase toda a largura disponível */
+                border-radius: 16px;
+            }
+            
+            .form-title {
+                font-size: 1.8rem;
+            }
+            
+            .form-section-header {
+                padding: 20px 15px; /* Padding menor nos headers */
+                font-size: 1rem;
+            }
+            
+            .form-section-content {
+                padding: 15px; /* Se houver padding no conteúdo */
+            }
+        }
+
+
         .hidden {
             display: none;
         }
 
         /* Form Controls */
         .form-group {
-            margin-bottom: 28px;
+            flex: 1;
+            margin-bottom: 20px;
         }
+
+        @media (max-width: 768px) {
+            .form-group {
+                margin-bottom: 15px;
+            }
+        }
+
 
         .form-group label {
             display: block;
@@ -566,19 +729,26 @@
         }
 
         .form-group input,
-        .form-group select,
-        .form-group textarea {
+        .form-group textarea,
+        .form-group select {
             width: 100%;
-            padding: 16px 20px;
+            padding: 12px 16px;
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 12px;
             background: rgba(255, 255, 255, 0.05);
             color: white;
-            font-size: 16px;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(10px);
+            font-size: 1rem;
+            box-sizing: border-box; /* Importante para largura correta */
         }
 
+        @media (max-width: 480px) {
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                padding: 10px 12px;
+                font-size: 16px; /* Evita zoom no iOS */
+            }
+        }
         .form-group select option {
             background: #1a1a1a;
             color: white;
@@ -610,9 +780,16 @@
         }
 
         .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column; /* Empilha os campos em móveis */
+                gap: 15px;
+            }
         }
 
         .checkbox-grid {
@@ -1045,7 +1222,7 @@
    <!-- Header -->
     <header>
         <nav>
-            <a href="#" class="logo">BCI & iRede</a>
+            <a href="#" class="logo">BCI</a>
             <ul class="nav-links">
                 <li><a href="#home">Início</a></li>
                 <li><a href="#sobre">Sobre</a></li>
@@ -1142,32 +1319,43 @@
         <div class="container">
             <h2 class="section-title reveal">Como Impulsionamos Sua Startup</h2>
             <p class="section-subtitle reveal">
-                O iRede desenvolveu um ecossistema completo para apoiar empreendedores em todas as etapas da jornada, desde a aceleração e captação de recursos até a internacionalização.
+                O BCI desenvolveu um ecossistema completo para apoiar empreendedores em todas as etapas da jornada, desde a aceleração e captação de recursos até a internacionalização.
             </p>
             
             <div class="services-grid">
                 <div class="service-card reveal">
-                    <div class="service-icon">💰</div>
-                    <h3>Captação de Recursos para Scale-ups</h3>
-                    <p>Acesse fontes de financiamento com taxas competitivas e recursos não reembolsáveis para acelerar o seu crescimento. Apoiamos você da captação de recursos à execução e gestão administrativa-financeira.</p>
+                    <div class="service-icon">💡</div>
+                    <h3>Assessment Técnico Completo</h3>
+                    <p>Diagnóstico técnico completo, com entrega de blueprint de evolução tecnológica, escalabilidade e arquitetura.</p>
                 </div>
                 
                 <div class="service-card reveal">
-                    <div class="service-icon">🚀</div>
-                    <h3>Programa de Aceleração</h3>
-                    <p>Para startups em estágio inicial, nossa parceira Denarius apoia na captação de recursos através de sua rede de financiamento, composta por fundos de Venture Capital e investidores-anjo.</p>
+                    <div class="service-icon">💼</div>
+                    <h3>Execução Técnica e de Produto</h3>
+                    <p>Formação de squads com tech leads, devs, produto e gestor para executar melhorias, protótipos e MVPs.</p>
                 </div>
                 
                 <div class="service-card reveal">
-                    <div class="service-icon">🤝</div>
-                    <h3>Networking de Alto Valor</h3>
-                    <p>Amplie suas oportunidades de negócio e encontre parceiros estratégicos. Conte com uma ampla rede de especialistas, lideranças empresariais e mentores que ajudarão sua startup a dar o próximo passo.</p>
+                    <div class="service-icon">📈</div>
+                    <h3>Captação de Recursos</h3>
+                    <p>Apoio na estruturação e submissão de projetos para Lei de Informática, subvenções, editais e fundos privados.</p>
                 </div>
                 
                 <div class="service-card reveal">
                     <div class="service-icon">🌍</div>
-                    <h3>Internacionalização</h3>
-                    <p>Você não precisa ser grande para acessar o mercado global. Receba orientação especializada para navegar em diferentes culturas e regulamentações desde o início da sua startup.</p>
+                    <h3>Internacionalização e Investimento</h3>
+                    <p>Mentorias estratégicas, conexões com investidores e preparação para expansão global.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">📊</div>
+                    <h3>Governança e Gestão de Inovação</h3>
+                    <p>Acompanhamento técnico, gestão de projetos, gestão de portfólio e de inovação.</p>
+                </div>
+                
+                <div class="service-card reveal">
+                    <div class="service-icon">🔁</div>
+                    <h3>Contrato Modular por Fase</h3>
+                    <p>Atuamos por diagnóstico, execução técnica e captação. Modular, escalável e sob demanda.</p>
                 </div>
             </div>
         </div>
@@ -1175,59 +1363,82 @@
 
     <!-- Seção: Nosso Framework Estratégico -->
     <section id="framework" class="framework-section">
-    <div class="container">
-        <h2 class="framework-title">Nosso Framework Estratégico</h2>
-        <p class="framework-subtitle">
-Estratégico para transformar desafios de mercado em oportunidades reais de inovação. Da identificação de tendências à execução de projetos com startups, conectamos empresas, tecnologias e recursos para gerar soluções escaláveis e impacto no ecossistema.
-        </p>
-
-        <div class="framework-grid">
-        <!-- Card 01 -->
-        <div class="framework-card">
-            <div class="framework-step-icon">01</div>
-            <h3 class="framework-card-heading">WHERE TO PLAY</h3>
-            <h4 class="framework-card-title">
-            Mapeamento e Inteligência de Oportunidades
-            </h4>
-            <p class="framework-card-text">
-            Monitoramos continuamente o ecossistema para identificar oportunidades de alto impacto
+        <div class="container">
+            <h2 class="framework-title">Nosso Framework Estratégico</h2>
+            <p class="framework-subtitle">
+                O modelo BCI combina inteligência de mercado com execução ágil para acelerar negócios de base tecnológica, transformando desafios de mercado em oportunidades reais de inovação. Da identificação de tendências à execução de projetos com startups, conectamos empresas, tecnologias e recursos para gerar soluções escaláveis e impacto no ecossistema.
             </p>
+
+            <div class="framework-grid">
+                <!-- Card 01 -->
+                <div class="framework-card">
+                    <div class="framework-step-icon">01</div>
+                    <h3 class="framework-card-heading">WHERE TO PLAY</h3>
+                    <h4 class="framework-card-title">
+                        Mapeamento e Inteligência de Oportunidades
+                    </h4>
+                    <p class="framework-card-text">
+                        Monitoramos continuamente o ecossistema para identificar oportunidades de alto impacto
+                    </p>
+                    <div class="framework-details">
+                        <ul>
+                            <li>Identificação de gargalos técnicos em startups</li>
+                            <li>Tendências tecnológicas emergentes (IA, LLMs, IoT, ML, Blockchain)</li>
+                            <li>Demanda de grandes empresas e políticas públicas</li>
+                            <li>Startups em ideação, MVP ou pré-escala</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 02 -->
+                <div class="framework-card">
+                    <div class="framework-step-icon">02</div>
+                    <h3 class="framework-card-heading">HOW TO WIN</h3>
+                    <h4 class="framework-card-title">
+                        Conexão e Cocriação Estratégica
+                    </h4>
+                    <p class="framework-card-text">
+                        Transformamos insights em valor através de gestão, seleção e formação de squads
+                    </p>
+                    <div class="framework-details">
+                        <ul>
+                            <li>Squads de inovação com startups, mentores e especialistas</li>
+                            <li>Acordos com aceleradoras, ICTs e fundos</li>
+                            <li>Diagnóstico técnico + plano de ação customizado</li>
+                            <li>Mentorias técnicas, de produto e de negócio</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 03 -->
+                <div class="framework-card">
+                    <div class="framework-step-icon">03</div>
+                    <h3 class="framework-card-heading">HOW TO EXECUTE</h3>
+                    <h4 class="framework-card-title">
+                        Execução, Governança e Escala
+                    </h4>
+                    <p class="framework-card-text">
+                        Apoiamos a execução com aceleração, gestão administrativa-financeira e internacionalização
+                    </p>
+                    <div class="framework-details">
+                        <ul>
+                            <li>Execução de PoCs, MVPs e melhorias técnicas</li>
+                            <li>Captação de recursos com apoio jurídico-financeiro</li>
+                            <li>Plataforma de governança e CRM de inovação</li>
+                            <li>Preparação para internacionalização</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <!-- Card 02 -->
-        <div class="framework-card">
-            <div class="framework-step-icon">02</div>
-            <h3 class="framework-card-heading">HOW TO WIN</h3>
-            <h4 class="framework-card-title">
-            Conexão e Cocriação Estratégica
-            </h4>
-            <p class="framework-card-text">
-            Transformamos insights em valor através de gestão, seleção e formação de squads
-            </p>
-        </div>
-
-        <!-- Card 03 -->
-        <div class="framework-card">
-            <div class="framework-step-icon">03</div>
-            <h3 class="framework-card-heading">HOW TO EXECUTE</h3>
-            <h4 class="framework-card-title">
-            Execução, Governança e Escala
-            </h4>
-            <p class="framework-card-text">
-            Apoiamos a execução com aceleração, gestão administrativa-financeira e internacionalização
-            </p>
-        </div>
-        </div>
-    </div>
-
-    <img
-      src="framework.png"
-      alt="Ilustração do Framework Estratégico"
-      class="framework-image"
-    />
-
+        <img
+            src="framework.png"
+            alt="Ilustração do Framework Estratégico"
+            class="framework-image"
+        />
     </section>
-
+    
 
     <!-- Form Section -->
     <section id="formulario" class="form-section">
@@ -1240,12 +1451,12 @@ Estratégico para transformar desafios de mercado em oportunidades reais de inov
                 
                 <form id="startupForm" enctype="multipart/form-data">
                     <!-- Dados do Representante -->
-                    <div class="form-section-toggle active">
+                    <div class="form-section-toggle">
                         <div class="form-section-header" onclick="toggleSection(this)">
                             <span>👤 Dados do Representante</span>
                             <div class="toggle-icon">▼</div>
                         </div>
-                        <div class="form-section-content">
+                        <div class="form-section-content hidden">
                             <div class="form-row">
                                 <div class="form-group">
                                     <label for="nome">Nome Completo <span class="required">*</span></label>
@@ -1280,23 +1491,76 @@ Estratégico para transformar desafios de mercado em oportunidades reais de inov
 
                     <!-- Sobre a Startup -->
                     <div class="form-section-toggle">
-                        <div class="form-section-header" onclick="toggleSection(this)">
-                            <span>🚀 Sobre a Startup</span>
-                            <div class="toggle-icon">▼</div>
+                    <div class="form-section-header" onclick="toggleSection(this)">
+                        <span>🚀 Sobre a Startup</span>
+                        <div class="toggle-icon">▼</div>
+                    </div>
+                    <div class="form-section-content hidden">
+                        <div class="form-group">
+                        <label for="nomeStartup">Nome da Startup <span class="required">*</span></label>
+                        <input
+                            type="text"
+                            id="nomeStartup"
+                            name="nomeStartup"
+                            required
+                            placeholder="Nome da sua startup"
+                        />
                         </div>
-                        <div class="form-section-content hidden">
-                            <div class="form-group">
-                                <label for="nomeStartup">Nome da Startup <span class="required">*</span></label>
-                                <input type="text" id="nomeStartup" name="nomeStartup" required placeholder="Nome da sua startup">
-                            </div>
-                            <div class="form-group">
-                                <label for="descricao">Descreva o que sua startup faz <span class="required">*</span></label>
-                                <textarea id="descricao" name="descricao" maxlength="250" rows="3" required 
-                                          placeholder="Breve explicação sobre a solução oferecida pela sua startup"></textarea>
-                                <div class="char-counter">Restam <span id="charCount">250</span> caracteres</div>
-                            </div>
+                        <div class="form-group">
+                        <label for="descricao">Descreva o que sua startup faz <span class="required">*</span></label>
+                        <textarea
+                            id="descricao"
+                            name="descricao"
+                            maxlength="250"
+                            rows="3"
+                            required
+                            placeholder="Breve explicação sobre a solução oferecida pela sua startup"
+                        ></textarea>
+                        <div class="char-counter">
+                            Restam <span id="charCount">250</span> caracteres
+                        </div>
+                        </div>
+
+                        <!-- Dropdown de Setor Estratégico -->
+                        <div class="form-group">
+                        <label for="setorStartup">Setor Estratégico <span class="required">*</span></label>
+                        <div class="custom-select">
+                            <select id="setorStartup" name="setorStartup" required>
+                            <option value="">Escolher</option>
+                            <option value="Fintech">Fintech (setor Finanças)</option>
+                            <option value="Agritech">Agritech ou Agitech (setor Agrícola)</option>
+                            <option value="Edtech">Edtech (setor de Educação)</option>
+                            <option value="Construtech">Construtech (setor de Construção Civil)</option>
+                            <option value="Healthtech">Healthtech ou Medtech (setor de Saúde e Bem-Estar)</option>
+                            <option value="Foodtech">Foodtech (setor de Alimentos)</option>
+                            <option value="Lawtech">Lawtech ou Legaltech (setor Jurídico)</option>
+                            <option value="Logtech">Logtech ou Supplychain (setor Logístico)</option>
+                            <option value="Proptech">Proptech ou Imobtech (setor Imobiliário / Real Estate)</option>
+                            <option value="Govtech">Govtech (setor Governamental)</option>
+                            <option value="Cleantech">Cleantech, GreenTech ou Sustentech (setor Ambiental)</option>
+                            <option value="Enertech">Enertech (setor Energético)</option>
+                            <option value="SmartCities">Smart Cities (setor de Cidades Inteligentes)</option>
+                            <option value="Inditech">Inditech ou Indústria 4.0 (setor Industrial)</option>
+                            <option value="ESGtech">ESGtech ou Impacto (setor Social, Sustentabilidade)</option>
+                            <option value="RetailTech">RetailTech (setor de Varejo)</option>
+                            <option value="Touristech">Touristechs e Eventstech (setor de Turismo e Eventos)</option>
+                            <option value="HRTech">HRTech (setor de Recursos Humanos)</option>
+                            <option value="Adtech">Adtech, Martech ou Salestech (marketing e vendas)</option>
+                            <option value="Telecom">Comunicação ou Telecom</option>
+                            <option value="PetTech">PetTech (setor de Animais e Pets)</option>
+                            <option value="FashionTech">FashionTech ou Beautytech (moda e beleza)</option>
+                            <option value="Deeptech">TI, Hardtech ou Deeptech (tecnologias complexas)</option>
+                            <option value="BioNanotech">BioTechs e Nanotech (biotecnologia e nanotecnologia)</option>
+                            <option value="Sportstech">Sportstech (setor de Esportes)</option>
+                            <option value="MediaTech">Mídia e Entretenimento (mídia, entretenimento e games)</option>
+                            <option value="Insurtech">Insurtech (setor de Seguros)</option>
+                            <option value="BusinessMgmt">Gestão de Negócios e Projetos</option>
+                            </select>
+                        </div>
                         </div>
                     </div>
+                    </div>
+
 
                     <!-- Propósito e Tecnologia -->
                     <div class="form-section-toggle">
@@ -1372,6 +1636,7 @@ Estratégico para transformar desafios de mercado em oportunidades reais de inov
                                     <input type="text" id="tecnologia_outra" name="tecnologia_outra" placeholder="Descreva a outra tecnologia">
                                 </div>
                             </div>
+                            
 
                             <div class="form-group">
                                 <label>Qual o estágio da sua solução? <span class="required">*</span></label>
@@ -1443,6 +1708,71 @@ Estratégico para transformar desafios de mercado em oportunidades reais de inov
                         </div>
                     </div>
 
+                    <!-- Clientes e Mercado -->
+                    <div class="form-section-toggle">
+                        <div class="form-section-header" onclick="toggleSection(this)">
+                            <span>👥 Clientes e Mercado</span>
+                            <div class="toggle-icon">▼</div>
+                        </div>
+                        <div class="form-section-content hidden">
+                            <div class="form-group">
+                                <label>Quem é seu público-alvo principal? <span class="required">*</span></label>
+                                <div class="checkbox-grid">
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="publico1" name="publico" value="b2c" required>
+                                        <label for="publico1">Pessoa física (B2C)</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="publico2" name="publico" value="b2b" required>
+                                        <label for="publico2">Empresas (B2B)</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="publico3" name="publico" value="b2g" required>
+                                        <label for="publico3">Governo (B2G)</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="publico4" name="publico" value="ongs" required>
+                                        <label for="publico4">ONGs / Terceiro Setor</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="radio" id="publico5" name="publico" value="outro_publico" required>
+                                        <label for="publico5">Outro</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Como pretende alcançar seus clientes?</label>
+                                <div class="checkbox-grid">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="canal1" name="canais" value="midias_sociais">
+                                        <label for="canal1">Mídias sociais / Ads</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="canal2" name="canais" value="vendas_diretas">
+                                        <label for="canal2">Vendas diretas / SDR</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="canal3" name="canais" value="parcerias">
+                                        <label for="canal3">Parcerias estratégicas</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="canal4" name="canais" value="marketing_conteudo">
+                                        <label for="canal4">Marketing de conteúdo</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="canal5" name="canais" value="marketplace">
+                                        <label for="canal5">Marketplace / App stores</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="canal6" name="canais" value="outro_canal">
+                                        <label for="canal6">Outro</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Concorrência e Diferencial -->
                     <div class="form-section-toggle">
                         <div class="form-section-header" onclick="toggleSection(this)">
@@ -1459,27 +1789,27 @@ Estratégico para transformar desafios de mercado em oportunidades reais de inov
                                 <label>Principal diferencial competitivo <span class="required">*</span></label>
                                 <div class="checkbox-grid">
                                     <div class="checkbox-item">
-                                        <input type="radio" id="diff1" name="diferencial" value="preco" required>
+                                        <input type="radio" id="diferencial1" name="diferencial" value="preco" required>
                                         <label for="diff1">Preço competitivo</label>
                                     </div>
                                     <div class="checkbox-item">
-                                        <input type="radio" id="diff2" name="diferencial" value="tecnologia" required>
+                                        <input type="radio" id="diferencial2" name="diferencial" value="tecnologia" required>
                                         <label for="diff2">Tecnologia proprietária</label>
                                     </div>
                                     <div class="checkbox-item">
-                                        <input type="radio" id="diff3" name="diferencial" value="facilidade" required>
+                                        <input type="radio" id="diferencial3" name="diferencial" value="facilidade" required>
                                         <label for="diff3">Facilidade de uso</label>
                                     </div>
                                     <div class="checkbox-item">
-                                        <input type="radio" id="diff4" name="diferencial" value="resultados" required>
+                                        <input type="radio" id="diferencial4" name="diferencial" value="resultados" required>
                                         <label for="diff4">Resultados comprovados</label>
                                     </div>
                                     <div class="checkbox-item">
-                                        <input type="radio" id="diff5" name="diferencial" value="escalabilidade" required>
+                                        <input type="radio" id="diferencial5" name="diferencial" value="escalabilidade" required>
                                         <label for="diff5">Escalabilidade</label>
                                     </div>
                                     <div class="checkbox-item">
-                                        <input type="radio" id="diff6" name="diferencial" value="outro_diff" required>
+                                        <input type="radio" id="diferencial6" name="diferencial" value="outro_diff" required>
                                         <label for="diff6">Outro</label>
                                     </div>
                                 </div>
@@ -1535,7 +1865,7 @@ Estratégico para transformar desafios de mercado em oportunidades reais de inov
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="investimento_desejado">Investimento desejado BCI/iRede <span class="required">*</span></label>
+                                    <label for="investimento_desejado">Investimento desejado BCI <span class="required">*</span></label>
                                     <select id="investimento_desejado" name="investimento_desejado" required>
                                         <option value="">Selecione uma opção</option>
                                         <option value="50k">R$50 mil</option>
@@ -1601,10 +1931,6 @@ Estratégico para transformar desafios de mercado em oportunidades reais de inov
                                         <label for="risco6">Outro</label>
                                     </div>
                                 </div>
-                                <div class="form-group" id="riscosOutroGroup" style="display: none;">
-                                    <label for="riscos_outro">Especifique outro risco:</label>
-                                    <input type="text" id="riscos_outro" name="riscos_outro" placeholder="Descreva o outro risco">
-                                </div>
                             </div>
 
                             <div class="form-group">
@@ -1644,7 +1970,7 @@ Estratégico para transformar desafios de mercado em oportunidades reais de inov
                             </div>
 
                             <div class="form-group">
-                                <label for="vinculo_parentesco">Vínculo de parentesco com colaborador BCI/iRede <span class="required">*</span></label>
+                                <label for="vinculo_parentesco">Vínculo de parentesco com colaborador BCI <span class="required">*</span></label>
                                 <select id="vinculo_parentesco" name="vinculo_parentesco" required>
                                     <option value="">Selecione uma opção</option>
                                     <option value="nao">Não</option>
@@ -1654,10 +1980,10 @@ Estratégico para transformar desafios de mercado em oportunidades reais de inov
                         </div>
                     </div>
 
-                    <!-- Envolvimento com BCI/iRede -->
+                    <!-- Envolvimento com BCI -->
                     <div class="form-section-toggle">
                         <div class="form-section-header" onclick="toggleSection(this)">
-                            <span>🤝 Envolvimento com BCI/iRede</span>
+                            <span>🤝 Envolvimento com BCI</span>
                             <div class="toggle-icon">▼</div>
                         </div>
                         <div class="form-section-content hidden">
@@ -1833,7 +2159,7 @@ Estratégico para transformar desafios de mercado em oportunidades reais de inov
       </p>
       <p class="footer-text">
         Telefone:
-        <a href="tel:+558598001234">+55 (85) 9800-1234</a>
+        <a href="tel:+5585988028523">+55 (85) 9.8802-8523</a>
       </p>
       <p class="footer-text">
         Email:
@@ -2406,16 +2732,18 @@ Estratégico para transformar desafios de mercado em oportunidades reais de inov
                 }
             }
             
-            // Riscos outro
-            if (e.target.name === 'riscos' && e.target.value === 'outro_risco') {
+            // Riscos outro - CORREÇÃO: usar name="riscos[]"
+            if (e.target.name === 'riscos[]' && e.target.value === 'outro_risco') {
                 const outroGroup = document.getElementById('riscosOutroGroup');
+                const outroInput = document.getElementById('riscos_outro');
+                
                 if (e.target.checked) {
                     outroGroup.style.display = 'block';
-                    document.getElementById('riscos_outro').required = true;
+                    outroInput.required = true;
                 } else {
                     outroGroup.style.display = 'none';
-                    document.getElementById('riscos_outro').required = false;
-                    document.getElementById('riscos_outro').value = '';
+                    outroInput.required = false;
+                    outroInput.value = '';
                 }
             }
         });
@@ -2491,7 +2819,7 @@ Estratégico para transformar desafios de mercado em oportunidades reais de inov
             e.target.value = value;
         });
 
-        console.log('🚀 Formulário BCI & iRede carregado com sucesso!');
+        console.log('🚀 Formulário BCI carregado com sucesso!');
     </script>
 </body>
 </html>
